@@ -509,7 +509,7 @@ def build():
     # borda numaralari
     nums = []
     for side in (1, -1):
-        for u0, z0, cap in ((22.9, 7.45, 4.25), (169.0, 1.75, 3.3)):
+        for u0, z0, cap in ((24.0, 7.7, 3.7), (169.5, 1.9, 3.0)):
             pr = number_prism(u0, z0, side, cap)
             g -= pr ^ skin(hullU, side, 0.35)
             nums.append(pr ^ skin(hullU, side, 0.8))
@@ -559,42 +559,39 @@ def build():
     for s in (1, -1):
         on -= engrave(base_on, s, side_prism(kirik_band(56.8, 84.0), s), 0.4)
     for s in (1, -1):
-        pr = side_prism(rrect(70, 86, 16.9, 18.6, 0.2), s)
+        pr = side_prism(rrect(70, 85, 15.4, 17.4, 0.2), s)
         on -= engrave(base_on, s, pr)
         panels.append(engrave(base_on, s, pr, 0.9))
-    # iskele: yuvarlak koseli cerceve icinde dort panjur
-    on -= engrave(base_on, 1, side_prism(outline(92.2, 103.3, 9.4, 19.4, 2.0), 1))
-    for u in (94.4, 96.4, 98.9, 100.9):
-        pr = side_prism(rrect(u, u + 1.2, 12.2, 16.6, 0.15), 1)
-        on -= engrave(base_on, 1, pr)
-        panels.append(engrave(base_on, 1, pr, 0.9))
-    # sancak: pencere obegi, kucuk pencere
-    for u0, u1, z0, z1 in ((96.4, 99.0, 15.0, 17.7), (99.8, 102.4, 15.0, 17.7), (89.0, 91.5, 13.6, 15.2)):
-        pr = side_prism(rrect(u0, u1, z0, z1, 0.2), -1)
-        on -= engrave(base_on, -1, pr, 0.6)
-        dark.append(engrave(base_on, -1, pr, 1.1))
+    # iki bordada cerceve icinde uc dikey panjur
+    louvre = []
+    for s in (1, -1):
+        on -= engrave(base_on, s, side_prism(outline(96.05, 102.95, 12.25, 17.75, 0.4), s))
+        for u in (96.9, 98.8, 100.7):
+            pr = side_prism(rrect(u, u + 1.4, 13.1, 16.9, 0.15), s)
+            on -= engrave(base_on, s, pr)
+            louvre.append(engrave(base_on, s, pr, 0.9))
+    # sancak: kucuk pencere
+    pr = side_prism(rrect(89.0, 91.5, 13.6, 15.2, 0.2), -1)
+    on -= engrave(base_on, -1, pr, 0.6)
+    dark.append(engrave(base_on, -1, pr, 1.1))
     buoy = []
     for s in (1, -1):
         for u0, u1, z0, z1 in ((61.0, 63.6, 7.4, 11.6), (86.0, 88.4, 7.4, 11.6)):        # kapilar
             on -= engrave(base_on, s, side_prism(outline(u0, u1, z0, z1, 0.6), s))
         on -= engrave(base_on, s, side_prism(outline(66.0, 75.5, 8.4, 12.6, 0.8), s))
-        ring_ = CrossSection.circle(1.2, 32).translate([X(62.0), 15.4]) - CrossSection.circle(0.7, 32).translate([X(62.0), 15.4])
+        ring_ = CrossSection.circle(0.85, 32).translate([X(62.0), 15.4]) - CrossSection.circle(0.42, 32).translate([X(62.0), 15.4])
         buoy.append(relief(base_on, s, side_prism(ring_, s), 0.45))
         for k in range(3):                                                    # isik/cikinti
             lu = 67.0 + 3.0 * k
             on += relief(base_on, s, side_prism(rrect(lu, lu + 0.9, 19.2, 20.1, 0.1), s), 0.45)
     on += union(buoy)
-    kes, ekle, koyu_on = [], [], []
+    kes, ekle = [], []
     for s in (1, -1):
         for u in (65.0, 78.6, 85.0):                                          # sac ek yerleri
             kes.append(yan_oluk(base_on, s, u, u + 0.45, 9.0, 16.2))
         kes.append(yan_oluk(base_on, s, 65.0, 85.4, 13.6, 14.05))
-        for u in (67.0, 69.6, 72.2, 74.8):                                    # lombozlar
-            pr = side_prism(CrossSection.circle(0.65, 20).translate([X(u), 15.3]), s)
-            kes.append(engrave(base_on, s, pr, 0.3))
-            koyu_on.append(engrave(base_on, s, pr, 0.8))
         kes.append(izgara(base_on, s, 79.6, 9.6, 4.6, 4))                     # havalandirma
-        ekle.append(yan_kutu(base_on, s, 80.0, 81.8, 14.8, 16.2))             # yangin dolabi
+        ekle.append(yan_kutu(base_on, s, 86.0, 87.8, 12.1, 13.5))             # yangin dolabi
         ekle.append(yan_kutu(base_on, s, 76.4, 77.6, 9.0, 11.0))
     ekle.append(merdiven(base_on, 1, 89.0, 8.0, 19.8))
     # kopru ustu parapeti
@@ -652,7 +649,7 @@ def build():
         on += kapak(66.8, s * 4.6, 1.6, 1.6, ROOF)
     on += pin(P_DIREK, ROOF)
     on -= socket(P_ON, SEAM)
-    paint["on"] = [("cam", glass), ("siyah", union(dark + koyu_on)), ("bayrak", union(buoy)), ("panel", union(panels)),
+    paint["on"] = [("cam", glass), ("siyah", union(dark)), ("bayrak", union(buoy)), ("panel", union(panels)), ("panjur", union(louvre)),
                    ("guverte", top_skin(on) ^ union([box(50, 110, -20, 20, TOP - 0.5, TOP + 0.02),
                                                      box(50, 110, -20, 20, ROOF - 0.5, ROOF + 0.02)]))]
 
@@ -678,14 +675,17 @@ def build():
     holes.append(collar)
     pr = side_prism(rrect(121.5, 128.0, 8.6, 10.8, 0.2), 1)
     ar -= engrave(base_ar, 1, pr)
-    panels.append(engrave(base_ar, 1, pr, 0.9))
+    tan = [engrave(base_ar, 1, pr, 0.9)]
     for u in (117.0, 126.5):
         ar -= engrave(base_ar, 1, side_prism(CrossSection.circle(0.55, 20).translate([X(u), 8.0]), 1), 0.5)
     for u0, u1, z0, z1 in ((105.6, 108.8, 7.0, 11.6), (131.0, 138.0, 9.0, 11.6), (138.8, 145.6, 12.4, 14.8),
                            (131.5, 135.0, 13.0, 16.6)):
         ar -= engrave(base_ar, 1, side_prism(outline(u0, u1, z0, z1, 0.8), 1))
     # sancak borda acikliklari
-    for u0, u1, z0, z1 in ((105.5, 113.5, 8.2, 10.6), (115.5, 122.0, 8.6, 11.0), (141.0, 143.0, 13.0, 15.4)):
+    pr = side_prism(rrect(115.5, 122.0, 8.6, 11.0, 0.3), -1)
+    ar -= engrave(base_ar, -1, pr, 0.6)
+    tan.append(engrave(base_ar, -1, pr, 1.1))
+    for u0, u1, z0, z1 in ((105.5, 113.5, 8.2, 10.6), (141.0, 143.0, 13.0, 15.4)):
         pr = side_prism(rrect(u0, u1, z0, z1, 0.3), -1)
         ar -= engrave(base_ar, -1, pr, 0.6)
         dark.append(engrave(base_ar, -1, pr, 1.1))
@@ -783,7 +783,7 @@ def build():
         ar += kapak(109.6, s * 8.2, 1.8, 1.8, TOP) + kapak(135.8, s * 6.0, 1.6, 1.6, TOP)
     ar -= socket(P_ARKA, SEAM)
     paint["arka"] = [("siyah", union(dark)), ("siyah", intake ^ box(100, 126, -20, 20, 25.3, 40) - intake.translate([-0.6, 0, 0])),
-                     ("beyaz", union(sal)), ("bot", union(boats)), ("siyah", union(holes)), ("panel", union(panels)),
+                     ("beyaz", union(sal)), ("bot", union(boats)), ("siyah", union(holes)), ("panel", union(panels)), ("panjur", union(tan)),
                      ("guverte", top_skin(ar) ^ box(100, 160, -20, 20, TOP - 0.5, TOP + 0.02))]
 
     # ---- ana direk
@@ -797,7 +797,7 @@ def build():
     d += cyl(83.7, 0, 44.9, 46.0, 2.6, 3.3)
     d += cyl(83.7, 0, 45.98, 49.3, 3.3, 3.0)
     d += cyl(83.7, 0, 49.2, 49.9, 1.6)
-    d += sym(83.0, 84.4, 0.9, 1.7, 49.8, 53.8, 83.4, 84.8)                          # tepe radar anteni
+    d += sym(83.0, 84.6, 1.6, 3.0, 49.6, 51.0) + sym(83.0, 84.6, 3.0, 3.0, 50.98, 53.8)   # tepe radar anteni
     for s in (1, -1):
         d += dome(79.0, s * 3.9, 36.2, 1.5, 33.5)
         d += dome(88.0, s * 3.6, 40.9, 1.05, 38.5)
@@ -1008,6 +1008,8 @@ def main(out):
         for col, lm in layers(m, paint[n], base[n]).items():
             write_stl(lm, os.path.join(lay, f"{n}__{col}.stl"))
         write_stl(m - half, os.path.join(lay, f"kesit__{n}.stl"))
+    # renkli modelde iki ust yapi arasindaki 0,2 mm ayrim parlak gorunmesin
+    write_stl(sym(103.89, 104.11, 11.9, 10.55, SEAM, TOP - 0.05), os.path.join(lay, "dolgu.stl"))
     json.dump({"names": NAMES, "stand": STAND, "explode": EXPLODE, "L": L},
               open(os.path.join(lay, "yerlesim.json"), "w"))
 

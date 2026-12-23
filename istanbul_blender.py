@@ -38,7 +38,7 @@ COLS = {
     "kirmizi": mat("Karina_kizil", (0.20, 0.030, 0.020)), "siyah": mat("Siyah", (0.012, 0.012, 0.012)),
     "beyaz": mat("Beyaz", (0.82, 0.82, 0.80)), "bayrak": mat("Bayrak_kirmizi", (0.65, 0.005, 0.008)),
     "cam": mat("Cam_koyu", (0.012, 0.018, 0.03), 0.3, 0.15), "panel": mat("Panel_gri", (0.14, 0.15, 0.16)),
-    "bot": mat("Bot", (0.55, 0.56, 0.55)), "stand": mat("Stand_antrasit", (0.028, 0.030, 0.034)),
+    "bot": mat("Bot", (0.55, 0.56, 0.55)), "panjur": mat("Panjur_kahve", (0.30, 0.19, 0.09)), "stand": mat("Stand_antrasit", (0.028, 0.030, 0.034)),
     "yazi": mat("Stand_yazi", (0.85, 0.85, 0.83)),
 }
 
@@ -54,7 +54,8 @@ PARTS = {}
 for pn in NAMES + [STAND]:
     PARTS[pn] = [load(os.path.join(LAY, f"{pn}__{c}.stl"), f"{pn}_{c}", cm)
                  for c, cm in COLS.items() if os.path.exists(os.path.join(LAY, f"{pn}__{c}.stl"))]
-SHIP = [o for n in NAMES for o in PARTS[n]]
+DOLGU = load(os.path.join(LAY, "dolgu.stl"), "ek_dolgu", bpy.data.materials["Gri"])
+SHIP = [o for n in NAMES for o in PARTS[n]] + [DOLGU]
 
 def export(fname, objs):
     for o in bpy.context.view_layer.objects: o.select_set(False)
@@ -92,6 +93,7 @@ def shot(fname, loc, target, lens=85, ortho=None, res=(1600, 1000)):
 def show(names, stand=False):
     for n, objs in PARTS.items():
         for o in objs: o.hide_render = not (n in names or (stand and n == STAND))
+    DOLGU.hide_render = "3_on_ust_yapi" not in names
 
 # waterline ustu (fotograflarla karsilastirma)
 show(NAMES)
@@ -114,6 +116,7 @@ for n, objs in PARTS.items():
     R = Matrix.Rotation(math.radians(-115 if n in SOKETLI else 0), 4, 'X')
     T = Matrix.Translation(c + Vector(PLACE["explode"].get(n, (0, 0, 0)))) @ R @ Matrix.Translation(-c)
     for o in objs: o.matrix_world = T
+DOLGU.hide_render = True
 shot("render_parcalar.png", (300, -330, 210), (0, 0, 8), lens=62, res=(1800, 1400))
 for objs in PARTS.values():
     for o in objs: o.matrix_world = Matrix()
@@ -138,6 +141,9 @@ for scr in bpy.data.screens:
                 sp.region_3d.view_distance = 350
 for objs in PARTS.values():
     for o in objs: o.hide_render = False
+DOLGU.hide_render = False
+sc.render.filepath = "_" * 1000                             # eski yol tamponda kalmasin
+sc.render.filepath = "//render_montaj.png"
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, AD + ".blend"), compress=True)
 if os.path.exists(os.path.join(OUT, AD + ".blend1")): os.remove(os.path.join(OUT, AD + ".blend1"))
 shutil.rmtree(LAY, ignore_errors=True)

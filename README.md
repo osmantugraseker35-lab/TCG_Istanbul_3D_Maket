@@ -24,15 +24,16 @@ Boy, en ve su çekimi [STM İ sınıfı sayfasından](https://www.stm.com.tr/en/
 
 ## Emin olunmayanlar
 
-Su altı biçimi (balb, yalpa kanatçıkları, pervane ve dümenler) tek bir tanıtım görseline ve sergi maketine dayanıyor. Kıçtan çekilmiş fotoğraf bulunamadı: hangar kapısının biçimi ve ölçüsü, can salı bidonlarının yeri ve sayısı tahmindir. Panel çizgileri, güverte kapakları, merdiven, ızgara ve bağlama noktalarının yerleri de göze uygun yerleştirildi. Sergi maketinde balbın altında görülen sonar kubbesi eklenmedi. Bordadaki kırılma çizgisinin altı bazı fotoğraflarda daha koyu görünüyor; gölge sayıldı ve boyanmadı. Bot yuvası yalnız iskelede var; sancak fotoğrafında görünmüyor. Antenler ve korkuluk dikmeleri gerçek orandan kalındır, ağlar yapılmadı.
+Su altı biçimi (balb, yalpa kanatçıkları, pervane ve dümenler) tek bir tanıtım görseline ve sergi maketine dayanıyor. Kıçtan çekilmiş fotoğraf bulunamadı: hangar kapısının biçimi ve ölçüsü, can salı bidonlarının yeri ve sayısı tahmindir. Panel çizgileri, güverte kapakları, merdiven, ızgara ve bağlama noktalarının yerleri de göze uygun yerleştirildi. Sergi maketinde balbın altında görülen sonar kubbesi eklenmedi. Bordadaki kırılma çizgisinin altı bazı fotoğraflarda daha koyu görünüyor; gölge sayıldı ve boyanmadı. Panjurların ve alttaki dikdörtgenlerin yeri ve ölçüsü fotoğraftan göz kararıdır. Bot yuvası yalnız iskelede var; sancak fotoğrafında görünmüyor. Antenler ve korkuluk dikmeleri gerçek orandan kalındır, ağlar yapılmadı.
 
 ## Ayrıntılar
 
-- Kıçtan buruna kesintisiz borda kırılma çizgisi, bordada F 515 yazıları, lumbuzlar, can simidi
+- Kıçtan buruna kesintisiz borda kırılma çizgisi, bordada F 515 yazıları, köprüüstü altında uzun gömme alan, can simidi
 - Köprüüstü camları, cam çerçeveleri ve silecekler, kapılar, merdivenler, havalandırma ızgaraları, dolaplar, panel çizgileri
 - Baş güvertede ırgatlar, zincirler, babalar, makaralar, kapaklar, dikey lançer kapakları, baş topu
+- İki bordada üç dikey kahve panjur; kıç blokta her iki bordada aynı renkte birer dikdörtgen (iskelede bot yuvasının altında)
 - Orta bölümde füze kutuları, bot yuvası ve bot, can salı bidonları, baca ızgaraları, radomlar, yakın savunma sistemi
-- Ana direkte platformlar, antenler, radomlar, fenerler ve paneller
+- Ana direkte platformlar, tepede geniş yassı anten, radomlar, fenerler ve paneller
 - Kıçta hangar kapısı, uçuş güvertesi dairesi, çizgileri ve bağlama noktaları, küpeşteler, bayrak
 - Su altında balb, yalpa omurgası ve kanatçıkları, şaft, pervane, dümenler
 
@@ -73,7 +74,7 @@ Bütün pimler yamuk kesitlidir (baş tarafı geniş), her parça tek yönde otu
 ![parçalar](render_parcalar.png)
 ![yarım kesit](render_montaj.png)
 
-Güverteler koyu gri, su hattında siyah şerit, helikopter güvertesi çizgileri ve F 515 yazısı beyaz, bayrak kırmızı-beyaz boyanır. Güverte çizgileri ve panel hatları STL'de sığ girinti veya alçak kabartmadır.
+Güverteler koyu gri, su hattında siyah şerit, helikopter güvertesi çizgileri ve F 515 yazısı beyaz, panjurlar kahve, bayrak kırmızı-beyaz boyanır. Güverte çizgileri ve panel hatları STL'de sığ girinti veya alçak kabartmadır. İki üst yapı parçası arasında 0,2 mm ayrım vardır; renkli modelde bu aralık ince bir dolguyla kapatılmıştır.
 
 ## Klasörler
 
