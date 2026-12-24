@@ -56,7 +56,7 @@ Su altı biçimi (balb, yalpa kanatçıkları, pervane ve dümenler) tek bir tan
 ## Baskı ayarı
 
 0,4 mm uç, 0,12–0,16 mm katman, 3 çevre, %15 dolgu, destek yok. Soket tavanları kısa köprü olarak basılır.
-Uzun parça 188,7 mm'dir, 220 mm tablaya sığar. 180 mm tablada (A1 mini) `1_alt_govde` ve `2_ust_govde`yi 45° çevirin. Baş topu ve direk küçüktür; kenar (brim) kullanmak iyi olur.
+En uzun parça 188,7 mm'dir, 220 mm tablaya sığar. 180 mm tablada (A1 mini) `1_alt_govde` ve `2_ust_govde`yi 45° çevirin. Baş topu ve direk küçüktür; kenar (brim) kullanmak iyi olur.
 İnce ayrıntıların (korkuluk, anten ucu, panel kabartmaları) çoğu 0,4 mm ve üstüdür; bazı uçlar 0,1 mm'ye iner ve yer yer basılmayabilir. 0,4 mm uçla dış çevreyi yavaş basın (yaklaşık 20–30 mm/s), dilimleyicide ince duvar algılamayı açın ve katmanları önizlemede kontrol edin.
 Bu maket henüz basılarak denenmedi. Geçmeler sıkı gelirse pim kenarlarını hafifçe zımparalayın.
 
