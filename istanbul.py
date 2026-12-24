@@ -907,7 +907,7 @@ def stand(lower):
     s += sym(SX0, SX1, SW / 2, SW / 2, BASE_Z - SH + f - 0.01, BASE_Z)
     posts = union([box(49, 63, -7.5, 7.5, BASE_Z - 0.01, KEEL + 2.6), box(132, 144, -8, 8, BASE_Z - 0.01, KEEL + 3.2)])
     room = union(lower.translate([0, dy, dz]) for dy, dz in ((0, 0), (0.18, -0.18), (-0.18, -0.18), (0, -0.18)))
-    posts -= room
+    posts -= room + socket(P_STAND, KEEL)        # pim yuvasinda besik artigi kalmasin
     s += posts + pin(P_STAND, KEEL - 0.18, PIN)
     cs, _ = text_cs(STL_NAME, 5.6)
     uc = (SX0 + SX1) / 2
