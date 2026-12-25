@@ -524,8 +524,10 @@ def build():
         st.append((186.5 + 0.75 * np.cos(a), SEAM + 2.3 + 0.75 * np.sin(a)))
     star = union(H(*[(u, y, z) for y in (-2, 2) for u, z in
                      (st[i], st[(i + 2) % 5], (186.5, SEAM + 2.3))]) for i in range(5))
+    # ay yildiz gonder (kic) tarafina aynalanir
+    ay = (moon + star).mirror([1, 0, 0]).translate([X(182.0) + X(187.9), 0, 0])
     paint["ust"] = [("siyah", union(anchor)), ("beyaz", union([lines.translate([0, 0, -0.3]) + lines] + nums)),
-                    ("beyaz", (moon + star) ^ fr), ("bayrak", fr), ("siyah", box(-5, 200, -30, 30, -1, 1.0)),
+                    ("beyaz", ay ^ fr), ("bayrak", fr), ("siyah", box(-5, 200, -30, 30, -1, 1.0)),
                     ("guverte", deck ^ top_skin(g))]
 
     # ---- alt govde (su hatti yuzu tablada, ters basilir)
